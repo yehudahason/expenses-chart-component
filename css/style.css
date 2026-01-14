@@ -106,22 +106,42 @@ body {
   height: 160px;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 12px;
+  gap: 8px;
   align-items: end;
 }
 
 .bar-col {
+  position: relative;
   display: grid;
   gap: 8px;
   justify-items: center;
 }
 
+.hover {
+  position: absolute;
+  top: -42px;
+  background: var(--text);
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+.bar-col:hover .hover {
+  opacity: 1;
+}
+
 .bar {
   width: 100%;
-  max-width: 44px;
+  max-width: 50px;
   height: var(--h);
   border-radius: 8px;
   background: var(--bar);
+  transition: opacity 0.2s ease-in-out;
+}
+.bar-col:hover .bar {
+  opacity: 0.7;
+  cursor: pointer;
 }
 .bar.active {
   background: var(--bar-active);
@@ -173,11 +193,36 @@ body {
   margin-top: 4px;
 }
 
-@media (max-width: 360px) {
-  .card {
-    padding: 22px 18px 18px;
+@media (max-width: 580px) {
+  .balance-card small {
+    font: var(--text-5-regular);
   }
-  .bars {
-    gap: 10px;
+  .balance-card .amount {
+    font: var(--text-3);
+  }
+  .logo {
+    width: 60px;
+    height: 40px;
+  }
+  .balance-card {
+    padding: 23px 22px;
+  }
+  .card {
+    padding: 24px 20px;
+  }
+  .card h2 {
+    font: var(--text-3);
+  }
+  .footer small {
+    font: var(--text-5-regular);
+  }
+  .total {
+    font: var(--text-2);
+  }
+  .delta .pct {
+    font: var(--text-5-bold);
+  }
+  .delta .from {
+    font: var(--text-5-regular);
   }
 }

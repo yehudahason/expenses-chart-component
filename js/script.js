@@ -1,4 +1,4 @@
-fetch("/data.json")
+fetch("./data.json")
   .then((res) => res.json())
   .then((data) => {
     const barsEl = document.getElementById("bars");
@@ -21,7 +21,12 @@ fetch("/data.json")
       day.className = "day";
       day.textContent = item.day;
 
-      col.append(bar, day);
+      const hover = document.createElement("div");
+      hover.className = "hover";
+      hover.textContent = item.amount;
+
+      col.append(bar, day, hover);
       barsEl.appendChild(col);
     });
-  });
+  })
+  .catch((error) => console.error("Error fetching data:", error));
