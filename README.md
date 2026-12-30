@@ -124,7 +124,4 @@ All 12 tests passed during local verification. Automated accessibility checks co
 
 ## Author
 
-- GitHub - [Yehuda Hason](https://github.com/yehudahason)
-- Frontend Mentor - [@yehudahason](https://www.frontendmentor.io/profile/yehudahason)
-
-Coded by Yehuda Hason.
+Coded by [Yehuda Hason](https://github.com/yehudahason).
