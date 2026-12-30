@@ -1,32 +1,23 @@
-fetch("./data.json")
-  .then((res) => res.json())
-  .then((data) => {
-    const barsEl = document.getElementById("bars");
-    const maxAmount = Math.max(...data.map((d) => d.amount));
-    const maxHeight = 150;
+import { loadChartData } from "./chart-data.js";
+import { renderChart } from "./chart.js";
 
-    data.forEach((item) => {
-      const height = (item.amount / maxAmount) * maxHeight;
-      const isMax = item.amount === maxAmount;
+async function initChart() {
+  const bars = document.getElementById("bars");
+  const status = document.getElementById("chart-status");
 
-      const col = document.createElement("div");
-      col.className = "bar-col";
+  status.textContent = "Loading spending data…";
 
-      const bar = document.createElement("div");
-      bar.className = "bar" + (isMax ? " active" : "");
-      bar.style.height = `${height}px`;
-      bar.title = `$${item.amount}`;
+  try {
+    const data = await loadChartData();
+    renderChart(bars, data);
+    bars.hidden = false;
+    status.textContent = "";
+  } catch (error) {
+    status.textContent = "Spending data could not be loaded. Please reload the page to try again.";
+    console.error("Error loading spending data:", error);
+  } finally {
+    bars.setAttribute("aria-busy", "false");
+  }
+}
 
-      const day = document.createElement("div");
-      day.className = "day";
-      day.textContent = item.day;
-
-      const hover = document.createElement("div");
-      hover.className = "hover";
-      hover.textContent = item.amount;
-
-      col.append(bar, day, hover);
-      barsEl.appendChild(col);
-    });
-  })
-  .catch((error) => console.error("Error fetching data:", error));
+initChart();

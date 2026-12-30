@@ -1,53 +1,78 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
 :root {
   --bg: #f8e9dd;
-  --card: #ffffff;
+  --card: #fff;
   --top: #ec775f;
   --text: #382314;
-  --muted: #93867b;
+  --muted: #7e7167;
   --line: #f2e1d4;
 
   --bar: #ec775f;
+  --bar-edge: #bd5540;
+  --bar-hover: #f2a08f;
   --bar-active: #76b5bc;
+  --bar-active-edge: #548a90;
+  --bar-active-hover: #9fcbd0;
 
   --radius-lg: 16px;
-  --radius-md: 12px;
+  --shadow: 0 14px 30px rgb(56 35 20 / 8%);
 
-  --shadow: 0 14px 30px rgba(56, 35, 20, 0.08);
-  --text-1: 700 48px/1.3 "DM Sans";
-
-  /* TEXT PRESET 2 */
-  --text-2: 700 32px/1.3 "DM Sans";
-
-  /* TEXT PRESET 3 */
-  --text-3: 700 24px/1.3 "DM Sans";
-
-  /* TEXT PRESET 4 */
-  --text-4-bold: 700 18px/1.25 "DM Sans";
-  --text-4-regular: 400 18px/1.25 "DM Sans";
-
-  /* TEXT PRESET 5 */
-  --text-5-bold: 700 15px/1.35 "DM Sans";
-  --text-5-regular: 400 15px/1.35 "DM Sans";
-
-  /* TEXT PRESET 6 */
-  --text-6: 400 12px/1.35 "DM Sans";
+  --font: "DM Sans", system-ui, sans-serif;
+  --text-1: 700 48px/1.3 var(--font);
+  --text-2: 700 32px/1.3 var(--font);
+  --text-3: 700 24px/1.3 var(--font);
+  --text-4-bold: 700 18px/1.25 var(--font);
+  --text-4-regular: 400 18px/1.25 var(--font);
+  --text-5-bold: 700 15px/1.35 var(--font);
+  --text-5-regular: 400 15px/1.35 var(--font);
 }
 
+/* Base layout and accessibility */
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
-  /* font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial,
-    sans-serif; */
   background: var(--bg);
   color: var(--text);
+  font-family: var(--font);
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 32px 16px;
+}
+
+p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 .wrap {
@@ -56,10 +81,10 @@ body {
   gap: 24px;
 }
 
-/* TOP BALANCE CARD */
+/* Balance card */
 .balance-card {
   background: var(--top);
-  color: #fff;
+  color: var(--text);
   border-radius: var(--radius-lg);
   padding: 26px 35px;
   display: flex;
@@ -68,12 +93,11 @@ body {
   box-shadow: var(--shadow);
 }
 
-.balance-card small {
-  display: block;
-  opacity: 0.9;
+.balance-label {
   font: var(--text-4-regular);
   margin-bottom: 8px;
 }
+
 .balance-card .amount {
   font: var(--text-2);
   letter-spacing: 0.2px;
@@ -82,8 +106,10 @@ body {
 .logo {
   width: 72px;
   height: 48px;
+  flex-shrink: 0;
 }
-/* MAIN CARD */
+
+/* Spending card */
 .card {
   background: var(--card);
   border-radius: var(--radius-lg);
@@ -91,66 +117,113 @@ body {
   box-shadow: var(--shadow);
 }
 
-.card h2 {
+.card h1 {
   margin: 0 0 64px;
   font: var(--text-2);
 }
 
-/* CHART */
+/* Chart and daily value tooltips */
 .chart {
   margin: 8px 0 18px;
   padding: 6px 0 0;
 }
 
+.chart-status {
+  font: var(--text-5-regular);
+  color: var(--text);
+}
+
 .bars {
   height: 160px;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   align-items: end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .bar-col {
   position: relative;
+  min-width: 0;
+}
+
+.bar-control {
   display: grid;
   gap: 8px;
   justify-items: center;
-}
-
-.hover {
-  position: absolute;
-  top: -42px;
-  background: var(--text);
-  color: #fff;
-  padding: 4px 6px;
-  border-radius: 4px;
-  opacity: 0;
-  transition: opacity 0.2s ease-in-out;
-}
-.bar-col:hover .hover {
-  opacity: 1;
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .bar {
+  display: block;
   width: 100%;
   max-width: 50px;
   height: var(--h);
+  min-height: 2px;
   border-radius: 8px;
   background: var(--bar);
-  transition: opacity 0.2s ease-in-out;
+  box-shadow: inset 0 0 0 1px var(--bar-edge);
+  transition: background-color 0.2s ease-in-out;
 }
-.bar-col:hover .bar {
-  opacity: 0.7;
-  cursor: pointer;
-}
+
 .bar.active {
   background: var(--bar-active);
+  box-shadow: inset 0 0 0 1px var(--bar-active-edge);
 }
 
 .day {
   font: var(--text-5-regular);
   color: var(--muted);
   text-transform: lowercase;
+}
+
+.bar-tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font: var(--text-5-regular);
+  white-space: nowrap;
+  /* Keep the tooltip's contrast intact from the first visible frame. */
+  visibility: hidden;
+}
+
+/* Bridge the gap so the pointer can move onto the tooltip without hiding it. */
+.bar-tooltip::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 14px;
+}
+
+.bar-col.is-visible {
+  z-index: 1;
+}
+
+.bar-col.is-visible .bar-tooltip {
+  visibility: visible;
+}
+
+.bar-col.is-visible .bar {
+  background: var(--bar-hover);
+}
+
+.bar-col.is-visible .bar.active {
+  background: var(--bar-active-hover);
 }
 
 .divider {
@@ -160,7 +233,7 @@ body {
   margin: 32px 0;
 }
 
-/* FOOTER STATS */
+/* Monthly summary */
 .footer {
   display: flex;
   align-items: end;
@@ -168,10 +241,9 @@ body {
   gap: 16px;
 }
 
-.footer small {
+.total-label {
   color: var(--muted);
   font: var(--text-4-regular);
-  display: block;
   margin-bottom: 6px;
 }
 
@@ -185,97 +257,146 @@ body {
 
 .delta .pct {
   font: var(--text-4-bold);
-  /* font-size: 0.95rem; */
 }
+
 .delta .from {
   color: var(--muted);
   font: var(--text-4-regular);
   margin-top: 4px;
 }
 
+/* Attribution */
 .attribution {
   width: 100%;
   font-size: 0.9rem;
   text-align: center;
   padding: 1rem;
   font-family: Arial, Helvetica, sans-serif;
-  color: rgb(181, 131, 66);
+  color: #825a28;
 }
 
-/* Links */
 .attribution a {
   margin: 0 0.25rem;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
   font-weight: 600;
-  color: rgb(230, 82, 28);
-  transition:
-    color 0.2s ease,
-    opacity 0.2s ease;
+  color: #ab3d16;
 }
 
 .attribution a:hover {
-  opacity: 0.8;
-  text-decoration: underline;
+  color: var(--text);
 }
 
-/* Separator dot */
 .separator {
   margin: 0 0.5rem;
   opacity: 0.6;
 }
 
-/* Year flicker effect */
 .year {
   margin-left: 0.5rem;
   font-weight: 600;
   display: inline-block;
-  animation: flicker 1s step-end infinite;
-  color: rgb(219, 89, 42);
+  color: #ab3d16;
 }
 
-/* Flicker animation */
-@keyframes flicker {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
+/* Responsive layout */
 @media (max-width: 580px) {
-  .balance-card small {
+  .balance-card {
+    padding: 23px 22px;
+  }
+
+  .balance-label {
     font: var(--text-5-regular);
   }
+
   .balance-card .amount {
     font: var(--text-3);
   }
+
   .logo {
     width: 60px;
     height: 40px;
   }
-  .balance-card {
-    padding: 23px 22px;
-  }
+
   .card {
     padding: 24px 20px;
   }
-  .card h2 {
+
+  .card h1 {
     font: var(--text-3);
   }
-  .footer small {
+
+  .total-label,
+  .delta .from {
     font: var(--text-5-regular);
   }
+
   .total {
     font: var(--text-2);
   }
+
   .delta .pct {
     font: var(--text-5-bold);
   }
-  .delta .from {
-    font: var(--text-5-regular);
+
+  .bar-col:first-child .bar-tooltip {
+    left: 0;
+    transform: none;
+  }
+
+  .bar-col:last-child .bar-tooltip {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .bars {
+    gap: 4px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    column-gap: 12px;
+  }
+
+  .balance-card {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar {
+    border: 1px solid ButtonText;
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .bar.active {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .bar-col.is-visible .bar {
+    background: ButtonText;
+  }
+
+  .bar-col.is-visible .bar.active {
+    background: Highlight;
+  }
+
+  .bar-tooltip {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
   }
 }

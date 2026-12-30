@@ -3,54 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./images/favicon-32x32.png"
-    />
-
+    <meta name="description" content="View your balance, daily expenses and monthly spending summary." />
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
     <title>Frontend Mentor | Expenses chart component</title>
-
-    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
     <link rel="stylesheet" href="./css/style.css" />
-    <script src="./js/script.js" defer></script>
+    <script type="module" src="./js/script.js"></script>
   </head>
   <body>
     <main class="wrap">
-      <section class="balance-card" aria-label="Balance">
+      <section class="balance-card" aria-labelledby="balance-label">
         <div>
-          <small>My balance</small>
-          <div class="amount">$921.48</div>
+          <p class="balance-label" id="balance-label">My balance</p>
+          <p class="amount">$921.48</p>
         </div>
 
-        <img class="logo" src="./images/logo.svg" alt="" />
+        <img class="logo" src="./images/logo.svg" alt="" width="72" height="48" />
       </section>
 
-      <section class="card" aria-label="Spending chart">
-        <h2>Spending – Last 7 days</h2>
+      <section class="card" aria-labelledby="spending-heading">
+        <h1 id="spending-heading">Spending – Last 7 days</h1>
 
         <div class="chart">
-          <div class="bars" id="bars"></div>
+          <p class="sr-only" id="chart-description">
+            Daily spending in US dollars. Focus or select each day to reveal its amount.
+          </p>
+          <p class="chart-status" id="chart-status" role="status"></p>
+          <noscript>
+            <p class="chart-status">Enable JavaScript to view the spending chart.</p>
+          </noscript>
+          <ul class="bars" id="bars" role="list" aria-label="Daily spending" aria-describedby="chart-description" aria-busy="true" hidden></ul>
         </div>
 
-        <div class="divider"></div>
+        <div class="divider" aria-hidden="true"></div>
 
         <div class="footer">
           <div>
-            <small>Total this month</small>
-            <div class="total">$478.33</div>
+            <p class="total-label">Total this month</p>
+            <p class="total">$478.33</p>
           </div>
 
           <div class="delta">
-            <div class="pct">+2.4%</div>
-            <div class="from">from last month</div>
+            <p class="pct">+2.4%</p>
+            <p class="from">from last month</p>
           </div>
         </div>
       </section>
     </main>
+
     <footer class="attribution">
       <span class="separator" aria-hidden="true"> • </span>
       Coded by
@@ -58,10 +57,8 @@
         href="https://www.frontendmentor.io/profile/yehudahason"
         target="_blank"
         rel="noopener noreferrer"
-      >
-        @Yehuda Hason
-      </a>
-      <span class="year" aria-hidden="true"> 2026 </span>
+      >@Yehuda Hason<span class="sr-only"> (opens in a new tab)</span></a>
+      <span class="year">2026</span>
     </footer>
   </body>
 </html>
